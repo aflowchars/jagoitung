@@ -1,0 +1,17 @@
+import adapter from '@sveltejs/adapter-static';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+
+/** @type {import('@sveltejs/kit').Config} */
+const config = {
+	preprocess: vitePreprocess(),
+	compilerOptions: {
+		// Paksa mode Runes (Svelte 5) di seluruh komponen
+		runes: true
+	},
+	kit: {
+		// Aplikasi berjalan penuh di sisi klien (SPA) karena memakai localStorage & pointer events.
+		adapter: adapter({ fallback: 'index.html' })
+	}
+};
+
+export default config;
